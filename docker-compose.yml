@@ -20,8 +20,11 @@ services:
     depends_on:
       - postgres
     ports:
-      - "8000:8000"
+      - "8001:8000"
     env_file: .env
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
     volumes:
       - ./data:/app/data
     restart: unless-stopped
@@ -35,6 +38,8 @@ services:
     ports:
       - "8501:8501"
     env_file: .env
+    environment:
+      API_BASE_URL: http://api:8001
     volumes:
       - ./data:/app/data
     restart: unless-stopped

@@ -186,7 +186,7 @@ Backend endpoints:
 - `GET /stats`
 
 Base URL:
-- `http://localhost:8000`
+- `http://localhost:8001`
 
 ## Run the Frontend
 
@@ -198,6 +198,10 @@ python -m streamlit run ui/app.py
 
 Frontend URL:
 - `http://localhost:8501`
+
+The frontend calls the backend through `API_BASE_URL`.
+For local runs it defaults to `http://localhost:8001`; Docker Compose sets it
+to `http://api:8001` for container-to-container networking.
 
 ## Retrieval Architecture
 

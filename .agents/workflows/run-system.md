@@ -58,13 +58,13 @@ Use this when you want to build the PostgreSQL index from the dataset.
 ## Run the Backend
 
 ```powershell
-python -m uvicorn api.main:app --reload
+python -m uvicorn api.main:app --host 0.0.0.0 --port 8001 --reload
 ```
 
 API endpoints:
-- `http://localhost:8000/health`
-- `http://localhost:8000/stats`
-- `http://localhost:8000/ask`
+- `http://localhost:8001/health`
+- `http://localhost:8001/stats`
+- `http://localhost:8001/ask`
 
 ## Run the Frontend
 
@@ -89,8 +89,8 @@ docker compose up -d
 ## Sanity Checks
 
 After startup:
-- open `http://localhost:8000/health`
-- open `http://localhost:8000/stats`
+- open `http://localhost:8001/health`
+- open `http://localhost:8001/stats`
 - ask a few queries in the UI
 
 Good test queries:

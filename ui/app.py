@@ -4,6 +4,7 @@ Streamlit UI — Interactive chat interface for the RAG Stock Market system.
 Run with: streamlit run ui/app.py
 """
 
+import os
 import time
 
 import streamlit as st
@@ -107,7 +108,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ── Config ───────────────────────────────────────────────────
-API_BASE = "http://localhost:8000"
+API_BASE = os.getenv("API_BASE_URL", "http://localhost:8001").rstrip("/")
 
 # ── Session state ────────────────────────────────────────────
 if "messages" not in st.session_state:
@@ -131,14 +132,18 @@ with st.sidebar:
     # Health check
     try:
         resp = httpx.get(f"{API_BASE}/health", timeout=5)
+        resp.raise_for_status()
         health = resp.json()
-        if health.get("db_connected"):
+        if health.get("status") == "ok" and health.get("db_connected"):
             st.success("🟢 Database Connected")
         else:
             st.warning("🟡 Database Disconnected")
 
+        st.caption(f"API: `{API_BASE}`")
+
         # Stats
         resp = httpx.get(f"{API_BASE}/stats", timeout=5)
+        resp.raise_for_status()
         stats = resp.json()
         st.markdown("---")
         st.markdown("### 📊 Database Stats")
